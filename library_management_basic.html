@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Book Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            color: black;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid black;
+            padding-bottom: 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        section {
+            border: 1px solid black;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select, button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid black;
+            background-color: white;
+            color: black;
+        }
+
+        button {
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        <p>Login and search for books or study materials</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>User Login</h2>
+            <form>
+                <label for="role">Login as</label>
+                <select id="role" name="role">
+                    <option value="student">Student</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter username">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter password">
+
+                <button type="button" onclick="login()">Login</button>
+                <p id="loginMessage"></p>
+            </form>
+        </section>
+
+        <section>
+            <h2>Book Search</h2>
+            <label for="search">Enter book name</label>
+            <input type="text" id="search" placeholder="Search for Python or study material">
+            <button type="button" onclick="searchBooks()">Search</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Category</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody id="bookResults">
+                    <tr>
+                        <td>Python Programming</td>
+                        <td>Programming</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>Python Study Material</td>
+                        <td>Study Material</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>Introduction to Computer Science</td>
+                        <td>Study Material</td>
+                        <td>Available</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p id="searchMessage"></p>
+        </section>
+    </div>
+
+    <script>
+        function login() {
+            const role = document.getElementById("role").value;
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            if (username === "" || password === "") {
+                document.getElementById("loginMessage").textContent =
+                    "Please enter your username and password.";
+                return;
+            }
+
+            document.getElementById("loginMessage").textContent =
+                "Demo login submitted as " + role + ". No real authentication is configured.";
+        }
+
+        function searchBooks() {
+            const searchText = document.getElementById("search").value.toLowerCase();
+            const rows = document.querySelectorAll("#bookResults tr");
+            let found = 0;
+
+            rows.forEach(function(row) {
+                const matches = row.textContent.toLowerCase().includes(searchText);
+                row.style.display = matches ? "" : "none";
+                if (matches) found++;
+            });
+
+            document.getElementById("searchMessage").textContent =
+                found > 0 ? found + " result(s) found." : "No matching books found.";
+        }
+    </script>
+</body>
+</html>

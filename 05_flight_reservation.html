@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Flight Reservation System</title>
+</head>
+<body>
+  <h1>Online Flight Reservation System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Login</li>
+    <li>Search flights</li>
+    <li>Select flight</li>
+    <li>Enter passenger details</li>
+    <li>Book ticket</li>
+    <li>View ticket</li>
+    <li>Cancel ticket</li>
+  </ul>
+  <hr>
+  <h2>Search Flight</h2>
+  <label for="from">From:</label><br>
+  <input type="text" id="from"><br><br>
+  <label for="destination">Destination:</label><br>
+  <input type="text" id="destination"><br><br>
+  <label for="travelDate">Travel date:</label><br>
+  <input type="date" id="travelDate"><br><br>
+  <label for="travelClass">Travel class:</label><br>
+  <input type="text" id="travelClass"><br><br>
+  <button onclick="searchFlight()">Search</button><br><br>
+  <h2>Passenger</h2>
+  <label for="passenger">Passenger name:</label><br>
+  <input type="text" id="passenger"><br><br>
+  <label for="count">Number of passengers:</label><br>
+  <input type="number" id="count"><br><br>
+  <button onclick="bookFlight()">Book Flight</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function searchFlight() {
+      document.getElementById('output').innerHTML =
+        'Flight search: ' + document.getElementById('from').value +
+        ' to ' + document.getElementById('destination').value +
+        ' on ' + document.getElementById('travelDate').value;
+    }
+    function bookFlight() {
+      document.getElementById('output').innerHTML =
+        'Booking request for ' + document.getElementById('passenger').value +
+        '. Passengers: ' + document.getElementById('count').value +
+        '. Class: ' + document.getElementById('travelClass').value;
+    }
+  </script>
+</body>
+</html>

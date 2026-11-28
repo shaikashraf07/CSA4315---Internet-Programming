@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Fashion Store</title>
+</head>
+<body>
+  <h1>Online Fashion Store</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Browse men / women / kids</li>
+    <li>Search clothing</li>
+    <li>Filter by category and size</li>
+    <li>View product</li>
+    <li>Add to wishlist</li>
+    <li>Add to cart</li>
+    <li>Track order</li>
+  </ul>
+  <hr>
+  <h2>Product Search</h2>
+  <label for="product">Product name:</label><br>
+  <input type="text" id="product"><br><br>
+  <label for="category">Category:</label><br>
+  <input type="text" id="category"><br><br>
+  <label for="size">Size:</label><br>
+  <input type="text" id="size"><br><br>
+  <button onclick="searchFashion()">Search</button><br><br>
+  <h2>Wishlist</h2>
+  <label for="wish">Wishlist item:</label><br>
+  <input type="text" id="wish"><br><br>
+  <button onclick="addWish()">Add to Wishlist</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function searchFashion() {
+      document.getElementById('output').innerHTML =
+        'Search: ' + document.getElementById('product').value +
+        ', Category: ' + document.getElementById('category').value +
+        ', Size: ' + document.getElementById('size').value;
+    }
+    function addWish() {
+      document.getElementById('output').innerHTML =
+        document.getElementById('wish').value + ' added to wishlist.';
+    }
+  </script>
+</body>
+</html>

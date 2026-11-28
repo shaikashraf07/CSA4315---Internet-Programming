@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Property Search</title>
+</head>
+<body>
+  <h1>Real Estate Property Search</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Login</li>
+    <li>Search property by location</li>
+    <li>Filter by price and type</li>
+    <li>View property details</li>
+    <li>Save favourite</li>
+    <li>Request property visit</li>
+  </ul>
+  <hr>
+  <h2>Property Search</h2>
+  <label for="location">Location:</label><br>
+  <input type="text" id="location"><br><br>
+  <label for="type">Property type:</label><br>
+  <input type="text" id="type"><br><br>
+  <label for="min">Minimum budget:</label><br>
+  <input type="number" id="min"><br><br>
+  <label for="max">Maximum budget:</label><br>
+  <input type="number" id="max"><br><br>
+  <button onclick="searchProperty()">Search</button><br><br>
+  <h2>Viewing Request</h2>
+  <label for="customer">Customer name:</label><br>
+  <input type="text" id="customer"><br><br>
+  <label for="visitDate">Preferred date:</label><br>
+  <input type="date" id="visitDate"><br><br>
+  <button onclick="requestVisit()">Request Visit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function searchProperty() {
+      let min = Number(document.getElementById('min').value);
+      let max = Number(document.getElementById('max').value);
+      if (min > max) {
+        document.getElementById('output').innerHTML = 'Minimum budget cannot exceed maximum budget.';
+        return;
+      }
+      document.getElementById('output').innerHTML =
+        'Property search in ' + document.getElementById('location').value +
+        '. Type: ' + document.getElementById('type').value +
+        '. Budget: ' + min + ' to ' + max;
+    }
+    function requestVisit() {
+      document.getElementById('output').innerHTML =
+        'Viewing requested by ' + document.getElementById('customer').value +
+        ' for ' + document.getElementById('visitDate').value;
+    }
+  </script>
+</body>
+</html>

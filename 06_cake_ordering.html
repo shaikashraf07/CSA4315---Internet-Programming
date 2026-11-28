@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Cake Ordering System</title>
+</head>
+<body>
+  <h1>Online Cake Ordering System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>View cake list</li>
+    <li>Search by category</li>
+    <li>View cake details</li>
+    <li>Add to cart</li>
+    <li>Enter delivery address</li>
+    <li>Place order</li>
+    <li>View order</li>
+  </ul>
+  <hr>
+  <h2>Cake Details</h2>
+  <label for="cake">Cake name:</label><br>
+  <input type="text" id="cake"><br><br>
+  <label for="flavour">Category / flavour:</label><br>
+  <input type="text" id="flavour"><br><br>
+  <label for="quantity">Quantity:</label><br>
+  <input type="number" id="quantity"><br><br>
+  <label for="message">Message on cake:</label><br>
+  <input type="text" id="message"><br><br>
+  <button onclick="placeOrder()">Submit</button><br><br>
+  <h2>Delivery Details</h2>
+  <label for="customer">Customer name:</label><br>
+  <input type="text" id="customer"><br><br>
+  <label for="address">Delivery address:</label><br>
+  <input type="text" id="address"><br><br>
+  <button onclick="placeOrder()">Submit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function placeOrder() {
+      document.getElementById('output').innerHTML =
+        'Order placed (demo): ' + document.getElementById('cake').value +
+        ', flavour: ' + document.getElementById('flavour').value +
+        ', quantity: ' + document.getElementById('quantity').value +
+        '. Customer: ' + document.getElementById('customer').value +
+        ', Address: ' + document.getElementById('address').value;
+    }
+  </script>
+</body>
+</html>

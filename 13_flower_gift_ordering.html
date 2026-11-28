@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Flower and Gift Ordering System</title>
+</head>
+<body>
+  <h1>Online Flower and Gift Ordering System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Browse flowers and gifts</li>
+    <li>Search by occasion</li>
+    <li>View item details</li>
+    <li>Select delivery date</li>
+    <li>Enter address</li>
+    <li>Place order</li>
+    <li>Track order</li>
+  </ul>
+  <hr>
+  <h2>Order Details</h2>
+  <label for="gift">Flower / gift name:</label><br>
+  <input type="text" id="gift"><br><br>
+  <label for="occasion">Occasion:</label><br>
+  <input type="text" id="occasion"><br><br>
+  <label for="quantity">Quantity:</label><br>
+  <input type="number" id="quantity"><br><br>
+  <label for="date">Delivery date:</label><br>
+  <input type="date" id="date"><br><br>
+  <button onclick="placeOrder()">Submit</button><br><br>
+  <h2>Delivery</h2>
+  <label for="receiver">Receiver name:</label><br>
+  <input type="text" id="receiver"><br><br>
+  <label for="address">Delivery address:</label><br>
+  <input type="text" id="address"><br><br>
+  <button onclick="placeOrder()">Submit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function placeOrder() {
+      document.getElementById('output').innerHTML =
+        'Order request: ' + document.getElementById('gift').value +
+        ' for ' + document.getElementById('occasion').value +
+        '. Quantity: ' + document.getElementById('quantity').value +
+        '. Delivery date: ' + document.getElementById('date').value +
+        '. Receiver: ' + document.getElementById('receiver').value +
+        '. Address: ' + document.getElementById('address').value;
+    }
+  </script>
+</body>
+</html>

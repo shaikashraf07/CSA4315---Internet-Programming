@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Insurance Management System</title>
+</head>
+<body>
+  <h1>Online Insurance Management System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Customer login</li>
+    <li>View policy</li>
+    <li>Compare policy types</li>
+    <li>View premium due date</li>
+    <li>Submit claim request</li>
+    <li>View policy details</li>
+  </ul>
+  <hr>
+  <h2>Customer Details</h2>
+  <label for="customer">Customer name:</label><br>
+  <input type="text" id="customer"><br><br>
+  <label for="policy">Policy type:</label><br>
+  <input type="text" id="policy"><br><br>
+  <label for="policyNo">Policy number:</label><br>
+  <input type="text" id="policyNo"><br><br>
+  <label for="renewal">Renewal date:</label><br>
+  <input type="date" id="renewal"><br><br>
+  <button onclick="showPolicy()">Submit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function showPolicy() {
+      document.getElementById('output').innerHTML =
+        'Customer: ' + document.getElementById('customer').value +
+        '. Policy: ' + document.getElementById('policy').value +
+        '. Policy number: ' + document.getElementById('policyNo').value +
+        '. Renewal date: ' + document.getElementById('renewal').value;
+    }
+  </script>
+</body>
+</html>

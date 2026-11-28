@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+</head>
+<body>
+  <h1>Library Management System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Search books</li>
+    <li>Issue book</li>
+    <li>Return book</li>
+    <li>View borrowing details</li>
+    <li>Check fine</li>
+  </ul>
+  <hr>
+  <h2>Book Search</h2>
+  <label for="book">Book name:</label><br>
+  <input type="text" id="book"><br><br>
+  <label for="author">Author:</label><br>
+  <input type="text" id="author"><br><br>
+  <button onclick="searchBook()">Search</button><br><br>
+  <h2>Issue Book</h2>
+  <label for="student">Student name:</label><br>
+  <input type="text" id="student"><br><br>
+  <label for="issueBook">Book name:</label><br>
+  <input type="text" id="issueBook"><br><br>
+  <button onclick="issueBook()">Issue Book</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function searchBook() {
+      let name = document.getElementById('book').value;
+      let author = document.getElementById('author').value;
+      document.getElementById('output').innerHTML =
+        'Search request: ' + name + ' by ' + author;
+    }
+    function issueBook() {
+      let student = document.getElementById('student').value;
+      let book = document.getElementById('issueBook').value;
+      document.getElementById('output').innerHTML =
+        student + ' requested the book: ' + book;
+    }
+  </script>
+</body>
+</html>

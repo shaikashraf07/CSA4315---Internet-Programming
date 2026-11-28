@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyToll Online Toll Payment System</title>
+</head>
+<body>
+  <h1>EasyToll Online Toll Payment System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Register / Login</li>
+    <li>Add wallet balance (demo)</li>
+    <li>Enter vehicle details</li>
+    <li>View toll details</li>
+    <li>Request toll pass</li>
+    <li>Display payment request</li>
+    <li>View transaction history</li>
+  </ul>
+  <hr>
+  <h2>Vehicle Details</h2>
+  <label for="owner">Owner name:</label><br>
+  <input type="text" id="owner"><br><br>
+  <label for="vehicle">Vehicle number:</label><br>
+  <input type="text" id="vehicle"><br><br>
+  <label for="location">Toll location:</label><br>
+  <input type="text" id="location"><br><br>
+  <label for="amount">Toll amount:</label><br>
+  <input type="number" id="amount"><br><br>
+  <button onclick="payToll()">Submit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function payToll() {
+      let owner = document.getElementById('owner').value;
+      let vehicle = document.getElementById('vehicle').value;
+      let location = document.getElementById('location').value;
+      let amount = Number(document.getElementById('amount').value);
+      if (owner === '' || vehicle === '' || amount <= 0) {
+        document.getElementById('output').innerHTML = 'Enter valid vehicle and toll details.';
+        return;
+      }
+      document.getElementById('output').innerHTML =
+        'Demo payment request created for ' + vehicle +
+        '. Owner: ' + owner + '. Toll: ' + location +
+        '. Amount: Rs. ' + amount +
+        '. No real payment was made.';
+    }
+  </script>
+</body>
+</html>

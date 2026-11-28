@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Bus Ticket Booking System</title>
+</head>
+<body>
+  <h1>Online Bus Ticket Booking System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Register / Login</li>
+    <li>Search bus route</li>
+    <li>View available seats</li>
+    <li>Enter passenger details</li>
+    <li>Book ticket</li>
+    <li>Cancel ticket</li>
+  </ul>
+  <hr>
+  <h2>Search Bus</h2>
+  <label for="from">From:</label><br>
+  <input type="text" id="from"><br><br>
+  <label for="to">To:</label><br>
+  <input type="text" id="to"><br><br>
+  <label for="journey">Journey date:</label><br>
+  <input type="date" id="journey"><br><br>
+  <button onclick="searchBook()">Search</button><br><br>
+  <h2>Passenger Details</h2>
+  <label for="passenger">Passenger name:</label><br>
+  <input type="text" id="passenger"><br><br>
+  <label for="seats">Number of seats:</label><br>
+  <input type="number" id="seats"><br><br>
+  <button onclick="bookBus()">Book Bus</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function searchBus() {
+      document.getElementById('output').innerHTML =
+        'Bus search: ' + document.getElementById('from').value + ' to ' +
+        document.getElementById('to').value + ' on ' +
+        document.getElementById('journey').value;
+    }
+    function bookBus() {
+      document.getElementById('output').innerHTML =
+        'Booking request for ' + document.getElementById('passenger').value +
+        '. Seats: ' + document.getElementById('seats').value;
+    }
+  </script>
+</body>
+</html>

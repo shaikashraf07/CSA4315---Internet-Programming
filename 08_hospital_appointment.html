@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Appointment Booking System</title>
+</head>
+<body>
+  <h1>Hospital Appointment Booking System</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Search hospital / doctor</li>
+    <li>Choose specialty</li>
+    <li>View available slots</li>
+    <li>Book appointment</li>
+    <li>View appointment status</li>
+    <li>Cancel appointment</li>
+  </ul>
+  <hr>
+  <h2>Patient Details</h2>
+  <label for="patient">Patient name:</label><br>
+  <input type="text" id="patient"><br><br>
+  <label for="age">Age:</label><br>
+  <input type="number" id="age"><br><br>
+  <label for="specialty">Specialty:</label><br>
+  <input type="text" id="specialty"><br><br>
+  <label for="doctor">Doctor name:</label><br>
+  <input type="text" id="doctor"><br><br>
+  <label for="date">Appointment date:</label><br>
+  <input type="date" id="date"><br><br>
+  <button onclick="bookAppointment()">Submit</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    function bookAppointment() {
+      document.getElementById('output').innerHTML =
+        'Appointment request for ' + document.getElementById('patient').value +
+        '. Specialty: ' + document.getElementById('specialty').value +
+        '. Doctor: ' + document.getElementById('doctor').value +
+        '. Date: ' + document.getElementById('date').value;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Second-Hand Goods Marketplace</title>
+</head>
+<body>
+  <h1>Second-Hand Goods Marketplace</h1>
+  <p>Basic Internet Programming Lab Demonstration</p>
+  <hr>
+  <h2>Main Modules</h2>
+  <ul>
+    <li>Register / Login</li>
+    <li>Create item listing</li>
+    <li>Search used items</li>
+    <li>View item details</li>
+    <li>Contact seller</li>
+    <li>Manage listing</li>
+    <li>View transaction status</li>
+  </ul>
+  <hr>
+  <h2>Create Listing</h2>
+  <label for="seller">Seller name:</label><br>
+  <input type="text" id="seller"><br><br>
+  <label for="item">Item name:</label><br>
+  <input type="text" id="item"><br><br>
+  <label for="category">Category:</label><br>
+  <input type="text" id="category"><br><br>
+  <label for="description">Description:</label><br>
+  <input type="text" id="description"><br><br>
+  <label for="price">Price:</label><br>
+  <input type="number" id="price"><br><br>
+  <button onclick="addListing()">Add Listing</button><br><br>
+  <h2>Search Listing</h2>
+  <label for="search">Search item:</label><br>
+  <input type="text" id="search"><br><br>
+  <button onclick="searchListing()">Search</button><br><br>
+  <h2>Output</h2>
+  <p id="output">The result will appear here.</p>
+  <script>
+    let listings = [];
+    function addListing() {
+      let item = document.getElementById('item').value;
+      let price = Number(document.getElementById('price').value);
+      if (item === '' || price <= 0) {
+        document.getElementById('output').innerHTML = 'Enter item name and a valid price.';
+        return;
+      }
+      listings.push(item + ' - Rs. ' + price);
+      document.getElementById('output').innerHTML =
+        'Listing added: ' + listings.join('<br>');
+    }
+    function searchListing() {
+      let term = document.getElementById('search').value.toLowerCase();
+      let found = listings.filter(x => x.toLowerCase().includes(term));
+      document.getElementById('output').innerHTML =
+        found.length ? found.join('<br>') : 'No matching listing in this session.';
+    }
+  </script>
+</body>
+</html>
